@@ -1,0 +1,384 @@
+:root {
+  --bg-top: #f1e7ff;
+  --bg-bottom: #ccb4ff;
+  --panel: rgba(252, 248, 255, 0.9);
+  --panel-strong: rgba(255, 252, 255, 0.96);
+  --ink: #24183d;
+  --muted: #6d5a8f;
+  --accent: #8c52ff;
+  --accent-dark: #5f2cb6;
+  --highlight: #c88cff;
+  --found: #b08cff;
+  --border: rgba(70, 38, 120, 0.14);
+  --shadow: 0 18px 50px rgba(68, 34, 116, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 30%),
+    linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(10px);
+}
+
+body::before {
+  width: 220px;
+  height: 220px;
+  right: -60px;
+  top: 40px;
+  background: rgba(140, 82, 255, 0.22);
+}
+
+body::after {
+  width: 260px;
+  height: 260px;
+  left: -100px;
+  bottom: -50px;
+  background: rgba(200, 140, 255, 0.2);
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 32px auto;
+  display: grid;
+  gap: 20px;
+}
+
+.hero,
+.controls-card,
+.status-bar,
+.board-panel,
+.sidebar-card {
+  backdrop-filter: blur(10px);
+}
+
+.hero,
+.controls-card,
+.board-panel,
+.sidebar-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 0.95;
+}
+
+.hero-copy {
+  margin-bottom: 0;
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.controls-card {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.control-group {
+  display: grid;
+  gap: 8px;
+}
+
+label,
+.status-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+select,
+button {
+  border: 1px solid rgba(33, 49, 42, 0.18);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font: inherit;
+}
+
+select {
+  background: #fcf8ff;
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), #b57cff);
+  color: #fffdf8;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 12px 25px rgba(140, 82, 255, 0.3);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.status-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.status-card {
+  background: var(--panel-strong);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.status-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.6rem;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.9fr);
+  gap: 20px;
+}
+
+.board-panel {
+  padding: 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.grid {
+  display: grid;
+  gap: 4px;
+  min-width: 100%;
+  user-select: none;
+  touch-action: none;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(33, 49, 42, 0.14);
+  border-radius: 12px;
+  color: #2b1852;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.cell.active {
+  background: rgba(200, 140, 255, 0.72);
+  transform: scale(1.04);
+}
+
+.cell.found {
+  background: var(--found);
+  color: #2f144e;
+}
+
+.sidebar {
+  display: grid;
+  gap: 20px;
+}
+
+.sidebar-card {
+  padding: 22px;
+}
+
+.helper-text,
+#result-message {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.word-list {
+  padding: 14px 16px;
+  margin: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(33, 49, 42, 0.08);
+  line-height: 1.9;
+  word-break: break-word;
+}
+
+.word-chip {
+  display: inline;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 0.94rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.word-chip.found {
+  color: #6b37b4;
+  text-decoration: line-through;
+}
+
+.word-separator {
+  color: var(--muted);
+  margin: 0 0.25rem;
+}
+
+.result-card {
+  min-height: 180px;
+}
+
+@media (max-width: 900px) {
+  .controls-card,
+  .status-bar,
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    width: min(100% - 20px, 100%);
+    margin: 18px auto 28px;
+    gap: 14px;
+  }
+
+  .hero,
+  .controls-card,
+  .board-panel,
+  .sidebar-card {
+    border-radius: 20px;
+  }
+
+  .hero,
+  .controls-card,
+  .sidebar-card,
+  .board-panel {
+    padding: 16px;
+  }
+
+  .controls-card,
+  .status-bar {
+    gap: 12px;
+  }
+
+  .status-card {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 9vw, 2.7rem);
+  }
+
+  .hero-copy,
+  .helper-text,
+  #result-message {
+    font-size: 0.96rem;
+  }
+
+  .board-panel {
+    padding-bottom: 12px;
+  }
+
+  .cell {
+    border-radius: 10px;
+    font-size: clamp(0.82rem, 3.6vw, 1rem);
+    min-width: 34px;
+  }
+
+  .grid {
+    gap: 3px;
+  }
+
+  .word-list {
+    padding: 12px 14px;
+    line-height: 1.75;
+  }
+
+  .word-chip {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 420px) {
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  .app-shell {
+    width: calc(100% - 16px);
+    margin: 12px auto 20px;
+  }
+
+  .hero,
+  .controls-card,
+  .board-panel,
+  .sidebar-card {
+    border-radius: 18px;
+  }
+
+  .eyebrow {
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+  }
+
+  .cell {
+    min-width: 30px;
+    font-size: clamp(0.75rem, 3.4vw, 0.92rem);
+  }
+
+  .status-card strong {
+    font-size: 1.35rem;
+  }
+
+  select,
+  button {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caça-Palavras Global</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p id="eyebrow-text" class="eyebrow">Passatempo em JavaScript</p>
+      <h1 id="page-title">Caça-Palavras Global</h1>
+      <p id="hero-copy" class="hero-copy">
+        Escolha o idioma, ajuste o nível e encontre todas as palavras no tabuleiro antes do tempo voar.
+      </p>
+    </section>
+
+    <section class="controls-card">
+      <div class="control-group">
+        <label id="language-label" for="language-select">Idioma</label>
+        <select id="language-select">
+          <option value="ptBR">Português do Brasil</option>
+          <option value="enUS">English</option>
+          <option value="esES">Español</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label id="difficulty-label" for="difficulty-select">Nível</label>
+        <select id="difficulty-select">
+          <option value="easy">Fácil</option>
+          <option value="medium">Médio</option>
+          <option value="expert">Expert</option>
+        </select>
+      </div>
+
+      <button id="new-game-button" type="button">Novo jogo</button>
+    </section>
+
+    <section class="status-bar">
+      <div class="status-card">
+        <span id="timer-label" class="status-label">Tempo</span>
+        <strong id="timer">00:00</strong>
+      </div>
+      <div class="status-card">
+        <span id="progress-label" class="status-label">Progresso</span>
+        <strong id="progress">0 / 0</strong>
+      </div>
+      <div class="status-card">
+        <span id="directions-label" class="status-label">Direções</span>
+        <strong>↔ ↕ ↘ ↙</strong>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-panel">
+        <div id="grid" class="grid" aria-label="Tabuleiro do caça-palavras"></div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <h2 id="words-title">Palavras para encontrar</h2>
+          <p id="helper-text" class="helper-text">
+            Arraste em linha reta na horizontal, vertical ou diagonal para marcar uma palavra.
+          </p>
+          <p id="word-list" class="word-list" aria-label="Palavras para encontrar"></p>
+        </div>
+
+        <div class="sidebar-card result-card">
+          <h2 id="message-title">Mensagem</h2>
+          <p id="result-message">Complete o tabuleiro para descobrir seu desempenho.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
